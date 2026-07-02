@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Venue details for The Bengaluru Forum MUN. Hosted at Acharya University, Bengaluru. View location map, travel instructions, airport/metro info, and nearby hotels.">
+  <title>Venue — The Bengaluru Forum</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=2.0.5">
+</head>
+<body>
+
+  <!-- PREMIUM INTERACTIVE OVERLAYS -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="page-fade-overlay" aria-hidden="true"></div>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <div class="custom-cursor-follower" aria-hidden="true"></div>
+
+  <!-- LOADER SCREEN -->
+  <div class="page-loader">
+    <div class="logo" style="font-size: 2rem; pointer-events: none;">
+      The<span class="logo-highlight">Bengaluru</span>Forum
+    </div>
+    <div class="loader-progress-container">
+      <div class="loader-progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo" aria-label="The Bengaluru Forum Home">
+        The<span class="logo-highlight">Bengaluru</span>Forum
+      </a>
+      <button class="burger-menu" aria-label="Toggle Navigation" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="committees.html">Committees</a></li>
+          <li><a href="registrations.html">Registrations</a></li>
+          <li><a href="venue.html" class="active">Venue</a></li>
+          <li><a href="about.html">About / Secretariat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="rope-canvas-container" aria-hidden="true"></div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <!-- MONOCHROME HERO PHOTO -->
+    <section class="venue-hero">
+      <img src="assets/images/venue-hero.jpg" alt="Acharya University Campus Building Architecture">
+      <div class="venue-hero-overlay">
+        <div class="container" style="width: 100%; padding: 0;">
+          <span class="mono" data-reveal>SITE 01</span>
+          <h1 class="huge-heading" data-reveal data-reveal-delay="100" style="color: var(--text-color);">Acharya<br>University</h1>
+        </div>
+      </div>
+    </section>
+
+    <div class="container">
+      
+      <!-- VENUE GRID -->
+      <div class="grid venue-grid" data-reveal>
+        
+        <!-- LEFT: ARCHITECTURE & MAP -->
+        <div class="venue-info">
+          <span class="mono">The Campus</span>
+          <h2 style="font-size: 2.5rem; margin: var(--spacing-xs) 0 var(--spacing-sm) 0;">Acharya Dr. Sarvepalli Radhakrishnan Road</h2>
+          <p>
+            Acharya University is one of Bengaluru's premier educational campuses, spreading over 120 acres of green, modern infrastructure in Soladevanahalli. Known for its iconic brutalist-inspired architecture, spacious amphitheatres, and state-of-the-art halls, it provides the perfect backdrop for sharp, high-intensity debate and collaborative policy-making.
+          </p>
+
+          
+          <span class="mono">Location Map</span>
+          <div class="map-container">
+            <iframe 
+              src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3886.1345995574676!2d77.49755487579998!3d13.090680112273418!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bae3d6411111111%3A0x6b09bf9543e0d8aa!2sAcharya%20Institute%20of%20Technology!5e0!3m2!1sen!2sin!4v1719850000000!5m2!1sen!2sin" 
+              allowfullscreen="" 
+              loading="lazy" 
+              referrerpolicy="no-referrer-when-downgrade"
+              title="Google Map of Acharya University, Bengaluru">
+            </iframe>
+          </div>
+        </div>
+        
+        <!-- RIGHT: TRANSPORT & CONTACT SIDEBAR -->
+        <div class="venue-sidebar">
+          <div>
+            <span class="mono">Airport Distance</span>
+            <h3 style="font-size: 1.5rem; margin-top: 0.25rem;">32.4 Kilometres</h3>
+            <p style="font-size: 0.95rem; margin-top: 0.25rem;">Approximately 45–60 minutes via the NH44 Express Highway. Airport prepaid taxis are readily available directly to Soladevanahalli.</p>
+          </div>
+          
+          <div style="border-top: 1px solid var(--border-color); padding-top: var(--spacing-sm);">
+            <span class="mono">Metro Access</span>
+            <h3 style="font-size: 1.5rem; margin-top: 0.25rem;">Green Line Metro</h3>
+            <p style="font-size: 0.95rem; margin-top: 0.25rem;">The nearest metro station is <strong>Dasarahalli Station</strong> (~6.5 km) or <strong>Chikkabanavara Railway Station</strong> (~1.5 km). Auto-rickshaws run continuously from Dasarahalli Metro directly to the campus gate.</p>
+          </div>
+          
+          <div style="border-top: 1px solid var(--border-color); padding-top: var(--spacing-sm);">
+            <p style="font-size: 0.95rem; margin-top: 0.25rem;"><strong>The accommodation will be provided at the university, anyone wishing to take can contact the secretariat.</strong></p>
+          </div>
+          
+          <div style="border-top: 1px solid var(--border-color); padding-top: var(--spacing-sm);" id="contact">
+            <span class="mono">Venue Contact</span>
+            <h3 style="font-size: 1.5rem; margin-top: 0.25rem;">Secretariat Office</h3>
+            <p style="font-size: 0.95rem; margin-top: 0.25rem; line-height: 1.6;">
+              Acharya University Campus, Soladevanahalli,
+              <br>Hesaraghatta Main Road, Bengaluru,
+              <br>Karnataka - 560107
+              <br>Email: <a href="mailto:theblrforum@gmail.com" style="text-decoration: underline;">theblrforum@gmail.com</a>
+              <br>Tel: +91 80 237 222 22
+            </p>
+          </div>
+        </div>
+        
+      </div>
+      
+
+
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-left">
+        <div>
+          <a href="index.html" class="logo" style="font-size: 1.5rem;">
+            The<span class="logo-highlight">Bengaluru</span>Forum
+          </a>
+          <p class="mono" style="margin-top: 0.5rem; font-size: 0.75rem;">Circuit. Coded. Clocked.</p>
+        </div>
+        <p style="font-size: 0.9rem; max-width: 400px; margin-top: var(--spacing-sm);">
+          An independent, high-caliber parliamentary simulation hosted at Acharya University. Reimagining modern diplomacy through a technological lens.
+        </p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="committees.html">Committees</a></li>
+          <li><a href="registrations.html">Registrations</a></li>
+          <li><a href="venue.html">Venue</a></li>
+          <li><a href="about.html">About & Secretariat</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://instagram.com/theblrforum" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="mailto:theblrforum@gmail.com">Email Secretariat</a></li>
+          <li><a href="venue.html#contact">Location & Map</a></li>
+          <li><a href="about.html#faq">Frequently Asked Questions</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <span>© 2026 THE BENGALURU FORUM. ALL RIGHTS RESERVED.</span>
+      <span>DESIGN INSPIRED BY PENTAGRAM + APPLE</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=2.0.5"></script>
+</body>
+</html>

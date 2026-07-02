@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Register for The Bengaluru Forum MUN. Individual Delegate Registration vs Institution Delegation cohorts. Secure your slots now.">
+  <title>Registrations — The Bengaluru Forum</title>
+  <link rel="stylesheet" href="assets/css/style.css?v=2.0.5">
+  <style>
+    /* Clean custom styling for radio button layouts */
+    .radio-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.75rem;
+      margin-top: 0.5rem;
+    }
+    .radio-label {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.95rem;
+      color: var(--text-color);
+      cursor: pointer;
+      padding: 0.5rem;
+      border: 1px solid var(--border-color);
+      transition: border-color var(--transition-speed) var(--transition-ease);
+    }
+    .radio-label:hover {
+      border-color: var(--text-muted);
+    }
+    .radio-label input[type="radio"] {
+      accent-color: var(--text-color);
+      cursor: pointer;
+    }
+    .file-input-wrapper {
+      position: relative;
+      border: 1px dashed var(--border-color);
+      padding: 1.5rem;
+      text-align: center;
+      cursor: pointer;
+      transition: border-color var(--transition-speed) var(--transition-ease);
+    }
+    .file-input-wrapper:hover {
+      border-color: var(--text-color);
+    }
+    .file-input-wrapper input[type="file"] {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      cursor: pointer;
+    }
+    .file-input-text {
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--text-muted);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- PREMIUM INTERACTIVE OVERLAYS -->
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="page-fade-overlay" aria-hidden="true"></div>
+  <div class="custom-cursor" aria-hidden="true"></div>
+  <div class="custom-cursor-follower" aria-hidden="true"></div>
+
+  <!-- LOADER SCREEN -->
+  <div class="page-loader">
+    <div class="logo" style="font-size: 2rem; pointer-events: none;">
+      The<span class="logo-highlight">Bengaluru</span>Forum
+    </div>
+    <div class="loader-progress-container">
+      <div class="loader-progress-bar"></div>
+    </div>
+  </div>
+
+  <!-- HEADER -->
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo" aria-label="The Bengaluru Forum Home">
+        The<span class="logo-highlight">Bengaluru</span>Forum
+      </a>
+      <button class="burger-menu" aria-label="Toggle Navigation" aria-expanded="false">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <line x1="3" y1="12" x2="21" y2="12"></line>
+          <line x1="3" y1="6" x2="21" y2="6"></line>
+          <line x1="3" y1="18" x2="21" y2="18"></line>
+        </svg>
+      </button>
+      <nav>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="committees.html">Committees</a></li>
+          <li><a href="registrations.html" class="active">Registrations</a></li>
+          <li><a href="venue.html">Venue</a></li>
+          <li><a href="about.html">About / Secretariat</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <div class="rope-canvas-container" aria-hidden="true"></div>
+
+  <!-- MAIN CONTENT -->
+  <main>
+
+    <div class="reg-split">
+      
+      <!-- LEFT: INDIVIDUAL DELEGATE REGISTRATION -->
+      <div class="reg-col reg-col-left" data-reveal>
+        <div class="reg-header">
+          <span class="reg-type">SECTOR 01</span>
+          <h2 class="reg-title">Individual<br>Registration</h2>
+          <p>Compete as an individual delegate representing an assigned portfolio in your selected committee.</p>
+          <div class="reg-price">
+            INR 800.00 <span>(Early Bird)</span>
+            <span style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.25rem;">INR 1,200.00 (Normal Registration)</span>
+          </div>
+        </div>
+        
+        <div class="reg-details">
+          <div class="reg-detail-item">
+            <div class="reg-detail-title">Eligibility</div>
+            <p style="font-size: 0.95rem; color: var(--text-color);">High School & University students (Ages 14–24).</p>
+          </div>
+          <div class="reg-detail-item">
+            <div class="reg-detail-title">Inclusions</div>
+            <p style="font-size: 0.95rem; color: var(--text-color);">Entry pass, kits, certificates, and full courtyard lunches (pizza, waffles, shawarmas, momos).</p>
+          </div>
+        </div>
+        
+        <button class="btn" id="btn-show-delegate" style="width: 100%;">Register as Individual</button>
+        
+        <!-- Delegate Form Container -->
+        <div class="form-container" id="delegate-form-container">
+          <form class="reg-form" id="delegate-form">
+            <div class="form-group">
+              <label for="del-name">Name of the Delegate *</label>
+              <input type="text" id="del-name" required placeholder="Aadii Roy">
+            </div>
+            <div class="form-group">
+              <label for="del-email">Email ID *</label>
+              <input type="email" id="del-email" required placeholder="aadii@example.com">
+            </div>
+            <div class="form-group">
+              <label for="del-phone">Phone Number *</label>
+              <input type="tel" id="del-phone" required placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label for="del-institution">Institution/University *</label>
+              <input type="text" id="del-institution" required placeholder="Acharya University">
+            </div>
+            <div class="form-group">
+              <label for="del-age">Age *</label>
+              <input type="text" id="del-age" required placeholder="18">
+            </div>
+            <div class="form-group">
+              <label for="del-exp">MUN Experience *</label>
+              <textarea id="del-exp" required placeholder="Format: [MUN - Year - Committee - Accolades]"></textarea>
+            </div>
+            
+            <!-- Committee Preference 1 -->
+            <div class="form-group">
+              <label>Committee Preference 1 *</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="del-pref1" value="UNSC" required>
+                  UNSC (United Nations Security Council)
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="del-pref1" value="AIPPM">
+                  AIPPM (All India Political Parties Meet)
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="del-pref1" value="DISEC">
+                  DISEC (Disarmament and International Security Committee)
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="del-pref1" value="UNCSW">
+                  UNCSW (UN Commission on the Status of Women)
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="del-pref1" value="CCC">
+                  CCC (Continuous Cabinet Crisis)
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="del-port1">3 Preferred Portfolios for Committee Preference 1 *</label>
+              <input type="text" id="del-port1" required placeholder="1. India, 2. USA, 3. Germany">
+              <span class="mono" style="font-size:0.65rem; color:var(--text-dim); margin-top:0.25rem; display:block;">Reference: <a href="committees.html" target="_blank" style="text-decoration:underline;">Portfolio Matrix</a></span>
+            </div>
+
+            <!-- Committee Preference 2 -->
+            <div class="form-group">
+              <label>Committee Preference 2 *</label>
+              <div class="radio-group">
+                <label class="radio-label">
+                  <input type="radio" name="del-pref2" value="UNSC" required>
+                  UNSC (United Nations Security Council)
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="del-pref2" value="AIPPM">
+                  AIPPM (All India Political Parties Meet)
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="del-pref2" value="DISEC">
+                  DISEC (Disarmament and International Security Committee)
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="del-pref2" value="UNCSW">
+                  UNCSW (UN Commission on the Status of Women)
+                </label>
+                <label class="radio-label">
+                  <input type="radio" name="del-pref2" value="CCC">
+                  CCC (Continuous Cabinet Crisis)
+                </label>
+              </div>
+            </div>
+            <div class="form-group">
+              <label for="del-port2">3 Preferred Portfolios for Committee Preference 2 *</label>
+              <input type="text" id="del-port2" required placeholder="1. UK, 2. France, 3. Russia">
+              <span class="mono" style="font-size:0.65rem; color:var(--text-dim); margin-top:0.25rem; display:block;">Reference: <a href="committees.html" target="_blank" style="text-decoration:underline;">Portfolio Matrix</a></span>
+            </div>
+
+            <!-- Payment Upload -->
+            <div class="form-group" style="border-top:1px dashed var(--border-color); padding-top:1.5rem; margin-top:1.5rem;">
+              <label>Insert payment verification image *</label>
+              <p style="font-size:0.85rem; margin-bottom:0.5rem;">Please transfer <strong>INR 800.00</strong> (Early Bird) to UPI: <strong>theblrforum@upi</strong> and upload screenshot confirmation.</p>
+              <div class="file-input-wrapper">
+                <input type="file" id="del-payment-img" accept="image/*" required onchange="this.nextElementSibling.innerText = this.files[0] ? this.files[0].name : 'CHOOSE PAYMENT IMAGE'">
+                <div class="file-input-text">UPLOAD PAYMENT SCREENSHOT [PNG/JPG]</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: var(--spacing-sm);">Confirm & Get Ticket</button>
+          </form>
+        </div>
+      </div>
+      
+      <!-- RIGHT: DELEGATION REGISTRATION -->
+      <div class="reg-col" data-reveal data-reveal-delay="200">
+        <div class="reg-header">
+          <span class="reg-type">SECTOR 02</span>
+          <h2 class="reg-title">Delegation<br>Registration</h2>
+          <p>Register a cohort of multiple delegates representing an institution or club block.</p>
+          <div class="reg-price">
+            INR 800.00 <span>(Early Bird / per delegate)</span>
+            <span style="font-size: 0.8rem; color: var(--text-dim); margin-top: 0.25rem;">INR 1,200.00 (Normal / per delegate)</span>
+          </div>
+        </div>
+        
+        <div class="reg-details">
+          <div class="reg-detail-item">
+            <div class="reg-detail-title">Eligibility</div>
+            <p style="font-size: 0.95rem; color: var(--text-color);">Groups of 5+ delegates from the same school/university.</p>
+          </div>
+          <div class="reg-detail-item">
+            <div class="reg-detail-title">Process</div>
+            <p style="font-size: 0.95rem; color: var(--text-color);">Upload a spreadsheet listing all delegate details and the transaction confirmation receipt.</p>
+          </div>
+        </div>
+        
+        <button class="btn" id="btn-show-delegation" style="width: 100%;">Register Delegation</button>
+        
+        <!-- Delegation Form Container -->
+        <div class="form-container" id="delegation-form-container">
+          <form class="reg-form" id="delegation-form">
+            <div class="form-group">
+              <label for="inst-name">Institution/University/Private *</label>
+              <input type="text" id="inst-name" required placeholder="Acharya University">
+            </div>
+            <div class="form-group">
+              <label for="inst-count">Number of Delegates (In Numbers) *</label>
+              <input type="number" id="inst-count" min="5" max="50" required placeholder="10">
+            </div>
+            <div class="form-group">
+              <label for="inst-leader">Head Delegate's Name *</label>
+              <input type="text" id="inst-leader" required placeholder="Abbas Ahmed">
+            </div>
+            <div class="form-group">
+              <label for="inst-phone">Head Delegate's Phone Number *</label>
+              <input type="tel" id="inst-phone" required placeholder="+91 98765 43210">
+            </div>
+            <div class="form-group">
+              <label for="inst-email">Head Delegate's Email ID *</label>
+              <input type="email" id="inst-email" required placeholder="leader@example.com">
+            </div>
+            
+            <div class="form-group" style="border-top:1px dashed var(--border-color); padding-top:1.5rem; margin-top:1rem;">
+              <label for="inst-coord">MUN Coordinator's Name (if any)</label>
+              <input type="text" id="inst-coord" placeholder="Dr. Suresh Kumar">
+            </div>
+            <div class="form-group">
+              <label for="inst-coord-phone">MUN Coordinator's Phone No.</label>
+              <input type="tel" id="inst-coord-phone" placeholder="+91 98765 54321">
+            </div>
+            <div class="form-group">
+              <label for="inst-coord-email">MUN Coordinator's Email ID</label>
+              <input type="email" id="inst-coord-email" placeholder="coordinator@acharya.ac.in">
+            </div>
+
+            <!-- Spreadsheet Upload -->
+            <div class="form-group" style="border-top:1px dashed var(--border-color); padding-top:1.5rem; margin-top:1rem;">
+              <label>File Attachment (Roster Spreadsheet / Doc) *</label>
+              <p style="font-size:0.85rem; margin-bottom:0.5rem; line-height:1.4;">
+                Please upload a spreadsheet/document representing the cohort database.<br>
+                <strong>Required Roster details:</strong> Name of the Delegates - Contact Information - Experience - Placements (if any).
+              </p>
+              <div class="file-input-wrapper">
+                <input type="file" id="inst-sheet" accept=".xls,.xlsx,.csv,.doc,.docx,.pdf" required onchange="this.nextElementSibling.innerText = this.files[0] ? this.files[0].name : 'CHOOSE ROSTER FILE'">
+                <div class="file-input-text">UPLOAD SPREADSHEET / DOC [XLS/CSV/DOC/PDF]</div>
+              </div>
+              <span class="mono" style="font-size:0.65rem; color:var(--text-dim); margin-top:0.25rem; display:block;">Reference Matrix: <a href="committees.html" target="_blank" style="text-decoration:underline;">Portfolio Matrix</a></span>
+            </div>
+
+            <!-- Payment Upload -->
+            <div class="form-group">
+              <label>Insert payment verification image *</label>
+              <p style="font-size:0.85rem; margin-bottom:0.5rem; line-height:1.4;">
+                Please calculate total payment (<strong>Number of Delegates × INR 800.00</strong>). Transfer to UPI: <strong>theblrforum@upi</strong> and upload screenshot.
+              </p>
+              <div class="file-input-wrapper">
+                <input type="file" id="inst-payment-img" accept="image/*" required onchange="this.nextElementSibling.innerText = this.files[0] ? this.files[0].name : 'CHOOSE PAYMENT IMAGE'">
+                <div class="file-input-text">UPLOAD PAYMENT SCREENSHOT [PNG/JPG]</div>
+              </div>
+            </div>
+
+            <button type="submit" class="btn" style="width: 100%; margin-top: var(--spacing-sm);">Submit Delegation Form</button>
+          </form>
+        </div>
+      </div>
+      
+    </div>
+  </main>
+
+  <!-- RECEIPT MODAL -->
+  <dialog id="receipt-dialog" aria-labelledby="receipt-title">
+    <div class="dialog-header">
+      <div>
+        <span class="mono" style="font-size: 0.75rem;">Registration System</span>
+        <h2 class="dialog-title" id="receipt-title">Success</h2>
+      </div>
+      <button class="dialog-close" aria-label="Close modal">CLOSE [X]</button>
+    </div>
+    <div class="dialog-content">
+      <div class="receipt-modal-content">
+        <div class="receipt-header">
+          THE BENGALURU FORUM
+          <br>19-20 SEPTEMBER 2026
+          <br>ACHARYA UNIVERSITY, BLR
+        </div>
+        
+        <div class="receipt-row" style="margin-top: 1rem;">
+          <span>RECEIPT ID:</span>
+          <span id="rec-id" style="font-weight: 700;">TBF-DEL-104928</span>
+        </div>
+        <div class="receipt-row">
+          <span>DATE:</span>
+          <span id="rec-date">01 July 2026, 04:18 PM</span>
+        </div>
+        <div class="receipt-row">
+          <span>TX TYPE:</span>
+          <span id="rec-type">Individual Delegate Registration</span>
+        </div>
+        
+        <div style="border-bottom: 1px dashed var(--border-color); margin: 0.5rem 0;"></div>
+        
+        <div class="receipt-row">
+          <span>NAME:</span>
+          <span id="rec-name">Aadii Roy</span>
+        </div>
+        <div class="receipt-row">
+          <span>EMAIL:</span>
+          <span id="rec-email">aadii@example.com</span>
+        </div>
+        <div class="receipt-row">
+          <span>PHONE:</span>
+          <span id="rec-phone">+91 98765 43210</span>
+        </div>
+        <div class="receipt-row">
+          <span>INSTITUTION:</span>
+          <span id="rec-inst">Acharya University</span>
+        </div>
+        <div class="receipt-row">
+          <span>SELECTION:</span>
+          <span id="rec-selection">Pref 1: UNSC</span>
+        </div>
+        
+        <div style="border-bottom: 1px dashed var(--border-color); margin: 0.5rem 0;"></div>
+        
+        <div class="receipt-row" style="font-size: 1.1rem; font-weight: 700;">
+          <span>TOTAL CHARGE:</span>
+          <span id="rec-amount">INR 800.00</span>
+        </div>
+        
+        <div class="receipt-footer">
+          THANK YOU FOR REGISTERING.
+          <br>BRING A PRINTED OR DIGITAL COPY OF THIS
+          <br>RECEIPT FOR TICKETING ON DAY 01.
+          <br>--- CIRCUIT. CODED. CLOCKED. ---
+        </div>
+      </div>
+      
+      <button class="btn btn-secondary" onclick="window.print()" style="margin-top: var(--spacing-sm);">Print Receipt</button>
+    </div>
+  </dialog>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="footer-grid">
+      <div class="footer-left">
+        <div>
+          <a href="index.html" class="logo" style="font-size: 1.5rem;">
+            The<span class="logo-highlight">Bengaluru</span>Forum
+          </a>
+          <p class="mono" style="margin-top: 0.5rem; font-size: 0.75rem;">Circuit. Coded. Clocked.</p>
+        </div>
+        <p style="font-size: 0.9rem; max-width: 400px; margin-top: var(--spacing-sm);">
+          An independent, high-caliber parliamentary simulation hosted at Acharya University. Reimagining modern diplomacy through a technological lens.
+        </p>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Navigation</h4>
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li><a href="committees.html">Committees</a></li>
+          <li><a href="registrations.html">Registrations</a></li>
+          <li><a href="venue.html">Venue</a></li>
+          <li><a href="about.html">About & Secretariat</a></li>
+        </ul>
+      </div>
+      
+      <div class="footer-col">
+        <h4>Connect</h4>
+        <ul>
+          <li><a href="https://instagram.com/theblrforum" target="_blank" rel="noopener">Instagram</a></li>
+          <li><a href="mailto:theblrforum@gmail.com">Email Secretariat</a></li>
+          <li><a href="venue.html#contact">Location & Map</a></li>
+          <li><a href="about.html#faq">Frequently Asked Questions</a></li>
+        </ul>
+      </div>
+    </div>
+    
+    <div class="footer-bottom">
+      <span>© 2026 THE BENGALURU FORUM. ALL RIGHTS RESERVED.</span>
+      <span>DESIGN INSPIRED BY PENTAGRAM + APPLE</span>
+    </div>
+  </footer>
+
+  <script src="assets/js/main.js?v=2.0.5"></script>
+</body>
+</html>
